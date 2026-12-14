@@ -220,6 +220,20 @@ fetch('https://api.exchangerate.host/latest?base=USD&symbols=EUR,GBP')
 curl "https://api.genderize.io/?name=peter"
 ```
 
+### Vidmoat API
+**Video editing API and hosted MCP server**
+- **URL**: https://developer.vidmoat.com/developer
+- **Description**: Create projects, apply timeline edits, generate captions and speech, and render video from code; the same tools are exposed over MCP at https://api.vidmoat.com/api/mcp
+- **Features**: Projects and timeline edit commands, media upload and import, transcription, speech and music generation, renders, webhooks, OpenAPI spec at https://api.vidmoat.com/openapi.json
+- **Pricing**: Test keys are free on every plan; live (production) keys need the Studio plan ($49/month)
+- **Authentication**: API Key required (Bearer token)
+- **Rate Limits**: Varies by plan
+
+```bash
+# Example usage
+curl "https://api.vidmoat.com/v1/projects" -H "Authorization: Bearer YOUR_API_KEY"
+```
+
 ## 🔤 Translation APIs
 
 ### LibreTranslate
