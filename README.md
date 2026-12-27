@@ -179,6 +179,31 @@ fetch('https://api.giphy.com/v1/gifs/search?api_key=YOUR_API_KEY&q=cats&limit=10
 
 ## 💰 Finance APIs
 
+### Bitpont Aave Reserve API
+**USDC lending data on Base and Ethereum**
+- **URL**: https://www.bitpont.com/developers/api-reference/
+- **Description**: Read an Aave V3 reserve snapshot for a specific network.
+- **Features**: Supply APY, available liquidity, token decimals and observation block
+- **Pricing**: Free public reads within shared quotas
+- **Authentication**: No key or wallet required for this lookup
+- **Rate Limits**: 30 request units per minute per client IP by default
+
+```javascript
+fetch('https://www.bitpont.com/api/v1/read/aave.reserve?network=base')
+  .then(response => {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  })
+  .then(({ state, freshness, data }) => {
+    if (state !== 'available' || freshness !== 'observed') {
+      throw new Error('No current reserve observation');
+    }
+    const { symbol, liquidity, decimals, block } = data;
+    console.log({ symbol, liquidityBaseUnits: liquidity, decimals, block });
+  })
+  .catch(console.error);
+```
+
 ### Exchange Rates API
 **Free currency exchange rates**
 - **URL**: https://exchangerate.host/documentation
